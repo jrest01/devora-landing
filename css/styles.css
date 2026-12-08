@@ -1,0 +1,662 @@
+/* ==========================================================================
+   1. VARIABLES DE MARCA (MANUAL DEVORA)
+   ========================================================================== */
+:root {
+  --color-primary: #641409;        /* Pantone 7241 C - Vino tinto */
+  --color-primary-dark: #470d05;
+  --color-accent: #EA5B0C;         /* Pantone 166 C - Naranja fuego */
+  --color-accent-hover: #c94b06;
+  --color-black: #000000;
+  --color-surface: #FFF8F3;        /* Crema cálido derivado del brochure */
+  --color-white: #FFFFFF;
+  --color-text: #222222;
+  --color-text-muted: #555555;
+  --color-border: #eadbd1;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.14);
+  --transition: 0.25s ease;
+  --navbar-height: 76px;
+}
+
+/* ==========================================================================
+   2. RESET Y BASE (MOBILE-FIRST)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+
+.section__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.section__subtitle {
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   3. BOTONES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition), transform var(--transition), border-color var(--transition);
+  cursor: pointer;
+  border: 2px solid transparent;
+  text-align: center;
+}
+
+.btn--sm {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.btn--lg {
+  padding: 0.9rem 1.75rem;
+  font-size: 0.95rem;
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn--primary:hover, .btn--primary:focus-visible {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.btn--secondary:hover, .btn--secondary:focus-visible {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn--outline-light {
+  border-color: var(--color-white);
+  color: var(--color-white);
+  background-color: transparent;
+}
+
+.btn--outline-light:hover, .btn--outline-light:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   4. NAVBAR
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  background-color: rgba(100, 20, 9, 0.96);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  transition: box-shadow var(--transition);
+}
+
+.navbar--scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.navbar--solid {
+  position: sticky;
+  background-color: var(--color-primary);
+}
+
+.navbar__container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.navbar__bar {
+  width: 26px;
+  height: 2.5px;
+  background-color: var(--color-white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.navbar__menu {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: 100%;
+  background-color: var(--color-primary-dark);
+  padding: 1.5rem 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar__menu.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.navbar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.navbar__link {
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color var(--transition);
+}
+
+.navbar__link:hover {
+  color: var(--color-accent);
+}
+
+.navbar__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  padding-top: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  background-image: url('../assets/img/hero-pizza.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--color-white);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.82) 0%, rgba(100, 20, 9, 0.72) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 3rem 0;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+}
+
+.hero__title span {
+  color: var(--color-accent);
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+.hero__cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   6. EXPERIENCIA / NOSOTROS
+   ========================================================================== */
+.about {
+  background-color: var(--color-surface);
+}
+
+.about__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about__description {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+.about__highlights {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.about__highlights li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.about__highlights li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.about__image {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+/* ==========================================================================
+   7. GALERÍA DE PRODUCTOS
+   ========================================================================== */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.gallery__card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--color-black);
+  aspect-ratio: 1 / 1;
+}
+
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease, opacity 0.3s ease;
+}
+
+.gallery__card:hover .gallery__img {
+  transform: scale(1.06);
+  opacity: 0.9;
+}
+
+.gallery__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.25rem 1rem 0.9rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.gallery__cta {
+  text-align: center;
+  margin-top: 2.75rem;
+}
+
+/* ==========================================================================
+   8. UBICACIÓN Y HORARIOS
+   ========================================================================== */
+.location {
+  background-color: var(--color-surface);
+}
+
+.location__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.location__info {
+  background-color: var(--color-white);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-block__title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+.info-block a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.info-block a:hover {
+  text-decoration: underline;
+}
+
+.location__map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   9. FOOTER LEGAL
+   ========================================================================== */
+.footer {
+  background-color: var(--color-black);
+  color: rgba(255, 255, 255, 0.85);
+  padding-top: 3.5rem;
+}
+
+.footer__grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.footer__logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.footer__tagline {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer__heading {
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.footer__legal p,
+.footer__links li {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer__links a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.25rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   10. BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  background-color: #25D366;
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  background-color: #1ebe5d;
+}
+
+/* ==========================================================================
+   11. PÁGINA LEGAL (PRIVACIDAD)
+   ========================================================================== */
+.legal-page {
+  padding: 4rem 0 5rem;
+  min-height: 75vh;
+}
+
+.legal-page__container {
+  max-width: 800px;
+}
+
+.legal-page h1 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.legal-page__updated {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.legal-page__section {
+  margin-bottom: 2rem;
+}
+
+.legal-page__section h2 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-page__section ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.legal-page__section li {
+  margin-bottom: 0.4rem;
+}
+
+.legal-page__section a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   12. ANIMACIONES SUAVES
+   ========================================================================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   13. MEDIA QUERIES (TABLET Y DESKTOP)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__menu {
+    position: static;
+    width: auto;
+    background: none;
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__list {
+    flex-direction: row;
+    gap: 1.75rem;
+  }
+
+  .navbar__actions {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .about__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .location__grid {
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1.2fr 1.4fr 1fr;
+  }
+}
